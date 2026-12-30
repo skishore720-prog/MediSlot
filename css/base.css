@@ -1,0 +1,109 @@
+/* Universal Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* HTML */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Body */
+
+body {
+
+    font-family: var(--font-family);
+
+    background-color: var(--color-bg);
+
+    color: var(--color-text);
+
+    line-height: 1.6;
+
+    font-size: 16px;
+
+}
+
+/* Container */
+
+.container {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+}
+
+/* Images */
+
+img {
+
+    max-width: 100%;
+
+    display: block;
+
+}
+
+/* Links */
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+/* Buttons */
+
+button {
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    border: none;
+
+}
+
+/* Inputs */
+
+input,
+select,
+textarea {
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+}
+
+/* Headings */
+
+h1,
+h2,
+h3 {
+
+    line-height: 1.3;
+
+}
+
+/* Focus */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+
+    outline: 3px solid var(--color-primary);
+
+    outline-offset: 3px;
+
+}

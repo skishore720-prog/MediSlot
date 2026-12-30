@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="MediSlot - Book your clinic appointments easily and find the right doctor.">
+
+    <title>MediSlot | Clinic Appointment Scheduler</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                Medi<span>Slot</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="#home">Home</a>
+
+                <a href="#doctors">Doctors</a>
+
+                <a href="#book">Book Appointment</a>
+
+                <a href="#appointments">My Appointments</a>
+
+                <a href="#contact">Contact</a>
+
+            </nav>
+
+            <button id="themeToggle" class="theme-toggle">
+                🌙 Dark Mode
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Home Section -->
+        <section id="home" class="hero">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <p class="hero-subtitle">
+                        YOUR HEALTH, OUR PRIORITY
+                    </p>
+
+                    <h1>
+                        Quality Healthcare,
+                        <span>Just One Click Away.</span>
+                    </h1>
+
+                    <p>
+                        Find experienced doctors, check available
+                        appointments and book your consultation
+                        easily with MediSlot.
+                    </p>
+
+                    <a href="#doctors" class="primary-btn">
+                        Find a Doctor
+                    </a>
+
+                </div>
+
+                <div class="hero-image">
+
+                    <img src="assets/images/clinic-hero.jpg"
+                         alt="Doctor providing healthcare consultation">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Doctors Section -->
+        <section id="doctors" class="doctors-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p>OUR SPECIALISTS</p>
+
+                    <h2>Find Your Doctor</h2>
+
+                    <span>
+                        Choose the right specialist for your healthcare needs.
+                    </span>
+
+                </div>
+
+
+                <!-- Search and Filter -->
+                <div class="filter-container">
+
+                    <input
+                        type="search"
+                        id="searchDoctor"
+                        placeholder="Search doctor by name"
+                    >
+
+                    <select id="specialtyFilter">
+
+                        <option value="all">All Specialties</option>
+
+                    </select>
+
+                    <select id="dayFilter">
+
+                        <option value="all">Any Day</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+
+                    </select>
+
+                    <select id="sortDoctors">
+
+                        <option value="default">Sort By</option>
+                        <option value="experience">Experience: High to Low</option>
+                        <option value="fee">Fee: Low to High</option>
+                        <option value="name">Name: A to Z</option>
+
+                    </select>
+
+                    <button id="clearFilters">
+                        Clear Filters
+                    </button>
+
+                </div>
+
+
+                <!-- Doctor Cards -->
+                <div id="doctorList" class="doctor-grid">
+
+                    <!-- Doctor cards will be generated using JavaScript -->
+
+                </div>
+
+
+                <!-- Doctor Profile -->
+                <div id="doctorProfile" class="doctor-profile">
+
+                    <!-- Doctor profile will appear here -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Appointment Booking Section -->
+        <section id="book" class="booking-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p>BOOK YOUR VISIT</p>
+
+                    <h2>Schedule an Appointment</h2>
+
+                    <span>
+                        Select your preferred doctor, date and time.
+                    </span>
+
+                </div>
+
+
+                <!-- Time Slot Picker -->
+                <div class="slot-container">
+
+                    <h3>Available Time Slots</h3>
+
+                    <label for="appointmentDate">
+                        Select Appointment Date
+                    </label>
+
+                    <input type="date" id="appointmentDate" required>
+
+                    <div id="timeSlots" class="time-slots">
+
+                        <p>Select a doctor and date to see available slots.</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Appointment Form -->
+                <form id="appointmentForm" class="appointment-form">
+
+                    <h3>Patient Information</h3>
+
+                    <div class="form-grid">
+                        <!-- Patient Name -->
+                        <div class="form-group">
+
+                            <label for="patientName">Patient Name</label>
+
+                            <input type="text" id="patientName" placeholder="Enter patient name" required>
+
+                            <small id="nameError" class="error-message"></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="patientAge">Age</label>
+
+                            <input type="number" id="patientAge" placeholder="Enter age" min="1" max="110" required>
+
+                            <small id="ageError" class="error-message"></small>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Gender</label>
+
+                            <div class="gender-options">
+
+                                <label>
+                                    <input type="radio" name="gender" value="Male"  required>
+                                    Male
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="gender" value="Female">
+                                    Female
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="gender" value="Other">
+                                    Other
+                                </label>
+
+                            </div>
+
+                            <small id="genderError" class="error-message"></small>
+
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-group">
+
+                            <label for="patientPhone">Phone Number</label>
+
+                            <input type="tel" id="patientPhone" placeholder="Enter phone number" pattern="[0-9]{10}" maxlength="10" required>
+
+                            <small  id="phoneError" class="error-message"></small>
+
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+
+                            <label for="patientEmail">Email (Optional)</label>
+
+                            <input type="email" id="patientEmail" placeholder="Enter email address">
+
+                            <small id="emailError" class="error-message"></small>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="selectedDoctor">Doctor</label>
+
+                            <select id="selectedDoctor" required>
+
+                                <option value="">Select Doctor</option>
+
+                            </select>
+
+                            <small></small>
+
+                        </div>
+
+                        <!-- Reason -->
+                        <div class="form-group full-width">
+
+                            <label for="visitReason">Reason for Visit</label>
+
+                            <textarea id="visitReason" rows="4" required></textarea>
+
+                            <small id="reasonError" class="error-message"></small>
+
+                        </div>
+
+                    </div>
+
+                     <!-- Consent -->
+                    <div class="consent-group full-width">
+
+                        <label>
+                            <input type="checkbox" id="consent" required>
+                            I agree to the clinic appointment policy.
+                        </label>
+
+                        <small id="consentError" class="error-message"></small>
+
+                    </div>
+
+                     <!-- Submit -->
+                    <div class="form-group full-width">
+
+                        <button type="submit" id="bookBtn">
+                            Confirm Appointment
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- My Appointments Section -->
+        <section id="appointments" class="appointments-section">
+
+            <div class="section-heading">
+                <h2>My Appointments</h2>
+                <p>View and manage your clinic appointments.</p>
+            </div>
+
+            <div class="table-container">
+
+                <table class="appointments-table">
+
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Specialty</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTableBody">
+
+                        <tr>
+                            <td colspan="8">
+                                No appointments booked yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p>GET IN TOUCH</p>
+
+                    <h2>Contact Our Clinic</h2>
+
+                </div>
+
+
+                <div class="contact-details">
+
+                    <p><strong>Clinic:</strong> MediSlot Healthcare Centre</p>
+
+                    <p><strong>Address:</strong> Coimbatore, Tamil Nadu</p>
+
+                    <p><strong>Phone:</strong> +91 98765 43210</p>
+
+                    <p><strong>Working Hours:</strong> Monday - Saturday</p>
+
+                </div>
+
+                <iframe
+                    src="https://www.google.com/maps?q=Coimbatore&output=embed"
+                    title="Clinic location map"
+                    width="100%"
+                    height="300"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <p>
+                &copy; 2026 MediSlot. All Rights Reserved.
+            </p>
+
+            <label>
+                <input type="checkbox" id="simulateError">
+                Simulate Server Error
+            </label>
+
+            <a href="#home">Back to Top</a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Toast Messages -->
+    <!-- <div id="toast" class="toast" role="status" aria-live="polite"></div> -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/doctors.js"></script>
+    <script src="js/appointments.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- extra js -->
+    <script src="js/theme.js"></script>
+    <script src="js/toast.js"></script>
+    
+</body>
+
+</html>

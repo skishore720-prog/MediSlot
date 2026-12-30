@@ -1,0 +1,59 @@
+/* CSS Variables */
+
+:root {
+
+    /* Primary Colours */
+    --color-primary: #2563eb;
+    --color-primary-dark: #1d4ed8;
+    --color-secondary: #0f766e;
+
+    /* Background Colours */
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+
+    /* Text Colours */
+    --color-text: #1e293b;
+    --color-muted: #64748b;
+
+    /* Status Colours */
+    --color-success: #16a34a;
+    --color-warning: #f59e0b;
+    --color-error: #dc2626;
+
+    /* Border */
+    --color-border: #e2e8f0;
+
+    /* Font */
+    --font-family: 'Inter', sans-serif;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 16px;
+    --space-4: 24px;
+    --space-5: 32px;
+    --space-6: 48px;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* Shadow */
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+
+}
+
+/* Dark Theme */
+
+[data-theme="dark"] {
+
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+
+    --color-text: #f1f5f9;
+    --color-muted: #94a3b8;
+
+    --color-border: #334155;
+
+}
